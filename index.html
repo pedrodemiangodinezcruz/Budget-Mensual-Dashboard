@@ -498,7 +498,7 @@
     <div class="subtitle">Dashboard interactivo (edita los valores y todo se recalcula).</div>
   </div>
   <div class="chiprow no-print">
-    <div class="chip" id="chipSplit">Regla: división 75% / 25%</div>
+    <div class="chip" id="chipSplit">Regla: división 70% / 30%</div>
     <div class="chip" id="chipFondo">Meta fondo: $50,000</div>
     <div class="chip" id="chipInvest">Inversión mínima: 30% del restante</div>
   </div>
@@ -693,7 +693,7 @@
             <div class="name">Ana Pau</div>
             <div class="muted">Trabajo</div>
           </div>
-          <input id="incomeAna" type="number" step="1" value="18000" />
+          <input id="incomeAna" type="number" step="1" value="24000" />
         </div>
       </div>
 
@@ -933,11 +933,11 @@
       <div style="display:flex; gap:10px; margin-top:10px; flex-wrap:wrap">
         <div style="display:flex; align-items:center; gap:8px">
           <span class="small">Demian %</span>
-          <input id="pctDemian" type="number" min="0" max="100" step="1" value="75" style="width:90px" />
+          <input id="pctDemian" type="number" min="0" max="100" step="1" value="70" style="width:90px" />
         </div>
         <div style="display:flex; align-items:center; gap:8px">
           <span class="small">Ana Pau %</span>
-          <input id="pctAna" type="number" min="0" max="100" step="1" value="25" style="width:90px" />
+          <input id="pctAna" type="number" min="0" max="100" step="1" value="30" style="width:90px" />
         </div>
       </div>
       <div class="hint small" id="pctHint">Debe sumar 100.</div>
@@ -1217,7 +1217,7 @@
   // Valores por defecto basados en tu página de Notion
   const DEFAULTS = {
     incomeDemian: 56000,
-    incomeAna: 18000,
+    incomeAna: 24000,
     rent: 22000,
     services: 1500,
     groceries: 9000,
@@ -1228,13 +1228,13 @@
     // Cuidado personal (Limpieza) en tu página
     personalCare: 1000,
     investPct: 30,
-    pctDemian: 75,
-    pctAna: 25,
+    pctDemian: 70,
+    pctAna: 30,
     weeklyTarget: 6000,
     emergencyGoal: 50000,
     emergencyCurrent: 0,
-    emergencyDemian: 3000,
-    emergencyAna: 1000,
+    emergencyDemian: 2800,
+    emergencyAna: 1200,
     w1: 0, w2: 0, w3: 0, w4: 0,
     // Presupuesto planeado por categoría (por defecto = gasto real por defecto)
     planRent: 22000,
