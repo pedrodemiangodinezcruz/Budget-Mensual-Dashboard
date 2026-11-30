@@ -594,7 +594,7 @@
         <div class="varSeg" id="stackVariable" style="width:0%"></div>
       </div>
       <div class="small" style="margin-top:6px">
-        Fijos: renta, servicios y suscripciones · Variables: despensa, gastos de casa, salidas, gastos hormiga y cuidado personal
+        Fijos: renta y suscripciones · Variables: servicios, despensa, gastos de casa, salidas, gastos hormiga y cuidado personal
       </div>
     </div>
 
@@ -735,8 +735,14 @@
           <input id="rent" type="number" step="1" value="25000" />
         </div>
         <div class="row">
-          <div class="name">Servicios</div>
-          <input id="services" type="number" step="1" value="1500" />
+          <div>
+            <div class="name">Servicios</div>
+            <div class="muted">Variable · agua, luz, gas, internet</div>
+          </div>
+          <div class="qaWrap">
+            <input id="services" type="number" step="1" value="1500" />
+            <button type="button" class="qaBtn" data-cat="services" title="Agregar recibo" aria-label="Agregar recibo a Servicios">+</button>
+          </div>
         </div>
         <div class="row">
           <div class="name">Despensa</div>
@@ -1364,11 +1370,12 @@
   };
 
   // Reales variables: arrancan en 0 en cada mes nuevo y se llenan con "+"
-  const VARIABLE_REAL_IDS = ["groceries","home","ants","social","personalCare"];
+  const VARIABLE_REAL_IDS = ["services","groceries","home","ants","social","personalCare"];
 
   const CAT_LABELS = {
     groceries: "Despensa", home: "Gastos de casa", ants: "Gastos hormiga",
-    social: "Salidas sociales", personalCare: "Limpieza y cuidado"
+    social: "Salidas sociales", personalCare: "Limpieza y cuidado",
+    services: "Servicios"
   };
 
   function totalCuidadoPersonal(){ return leerNumero("personalCare"); }
@@ -1525,8 +1532,8 @@
     const despensa = g("groceries");
     const personal = g("personalCare");
     const ingresos = g("incomeDemian") + g("incomeAna");
-    const fijos = g("rent") + g("services") + suscripciones;        // casi no cambian
-    const variables = despensa + casa + diversion + hormiga + personal; // ajustables
+    const fijos = g("rent") + suscripciones;                        // casi no cambian
+    const variables = g("services") + despensa + casa + diversion + hormiga + personal; // ajustables
     const gastos = fijos + variables;
     return { ingresos, gastos, restante: ingresos - gastos, fijos, variables, diversion, despensa, hormiga, casa };
   }
