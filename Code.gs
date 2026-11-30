@@ -18,7 +18,8 @@
  *   mes | updatedAt | incomeDemian | incomeAna | rent | services | groceries |
  *   netflix | disney | ants | social | personalCare | investPct | pctDemian |
  *   pctAna | weeklyTarget | emergencyGoal | emergencyCurrent | emergencyDemian |
- *   emergencyAna | w1 | w2 | w3 | w4
+ *   emergencyAna | w1 | w2 | w3 | w4 | home | planRent | planServices |
+ *   planGroceries | planSubs | planFun | planPersonal | planHome | planAnts
  * (Si el frontend envía un campo nuevo, se agrega la columna automáticamente.)
  *
  * SEGURIDAD (léelo):

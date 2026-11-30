@@ -301,7 +301,7 @@
 
     /* Comparativa vs mes anterior */
     .comparativa{ grid-column: 1 / -1; }
-    .cmpGrid{ display:grid; grid-template-columns: repeat(5, 1fr); gap:10px; }
+    .cmpGrid{ display:grid; grid-template-columns: repeat(6, 1fr); gap:10px; }
     @media (max-width: 860px){ .cmpGrid{ grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 520px){ .cmpGrid{ grid-template-columns: 1fr; } }
     .cmpTile{ background: rgba(0,0,0,.20); border:1px solid var(--border); border-radius:14px; padding:12px; }
@@ -483,6 +483,31 @@
     .bgtBadge.warn{ color:var(--warn); border-color: rgba(255,204,102,.4); background: rgba(255,204,102,.08); }
     .bgtBadge.bad{ color:var(--bad); border-color: rgba(255,92,122,.45); background: rgba(255,92,122,.10); }
 
+    /* Captura rápida (+ Agregar gasto) */
+    .qaWrap{ display:flex; align-items:center; gap:6px; }
+    .qaBtn{ padding:8px 11px; font-size:14px; font-weight:800; line-height:1; color:var(--good); border-color: rgba(49,208,170,.35); }
+    .qaBtn:hover{ border-color: rgba(49,208,170,.65); }
+    .qaForm{ display:flex; gap:6px; flex-wrap:wrap; align-items:center; padding:8px 0; border-bottom:1px dashed rgba(255,255,255,.08); }
+    .qaForm input{
+      padding:8px 10px; border-radius:10px; border:1px solid var(--border);
+      background: rgba(0,0,0,.25); color:var(--text); outline:none;
+    }
+    .qaForm input:focus{ border-color: rgba(124,92,255,.55); box-shadow: 0 0 0 3px rgba(124,92,255,.15); }
+    .qaForm .qaMonto{ width:110px; }
+    .qaForm .qaNota{ flex:1 1 120px; min-width:100px; }
+    .movList{ display:flex; flex-direction:column; gap:6px; margin-top:6px; }
+    .movRow{
+      display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:12px;
+      padding:7px 10px; border-radius:10px; border:1px solid var(--border); background: rgba(0,0,0,.16);
+    }
+    .movInfo{ display:flex; flex-direction:column; gap:2px; min-width:0; }
+    .movInfo .movCat{ color:var(--text); font-weight:600; }
+    .movInfo .movMeta{ color:var(--muted); font-size:11px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .movRight{ display:flex; align-items:center; gap:8px; }
+    .movMonto{ font-weight:700; color:var(--text); white-space:nowrap; }
+    .movUndo{ padding:5px 8px; font-size:11px; }
+    .movTotals{ display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+
     /* Presupuesto en el reporte (impresión) */
     .rpt-badge{ font-size:10px; padding:1px 6px; border-radius:999px; border:1px solid var(--rp-line); }
     .rpt-badge.good{ color:var(--rp-green); }
@@ -569,7 +594,7 @@
         <div class="varSeg" id="stackVariable" style="width:0%"></div>
       </div>
       <div class="small" style="margin-top:6px">
-        Fijos: renta, servicios y suscripciones · Variables: despensa, diversión, gastos hormiga, salidas y cuidado personal
+        Fijos: renta, servicios y suscripciones · Variables: despensa, gastos de casa, salidas, gastos hormiga y cuidado personal
       </div>
     </div>
 
@@ -634,6 +659,11 @@
         <div class="cmpDelta neutral" id="cmpGrocDelta">—</div>
         <div class="cmpSub" id="cmpGrocSub">Sin comparación disponible</div>
       </div>
+      <div class="cmpTile">
+        <div class="label">Gastos hormiga</div>
+        <div class="cmpDelta neutral" id="cmpAntsDelta">—</div>
+        <div class="cmpSub" id="cmpAntsSub">Sin comparación disponible</div>
+      </div>
     </div>
   </section>
 
@@ -656,7 +686,7 @@
       <div class="kpi">
         <div class="label">Gastos totales</div>
         <div class="value" id="kpiExpenses">$0</div>
-        <div class="hint small">Fijos + suscripciones + personal + diversión</div>
+        <div class="hint small">Fijos + casa + suscripciones + personal + diversión + hormiga</div>
       </div>
       <div class="kpi">
         <div class="label">Restante (Ahorro/Inversión)</div>
@@ -710,7 +740,10 @@
         </div>
         <div class="row">
           <div class="name">Despensa</div>
-          <input id="groceries" type="number" step="1" value="9000" />
+          <div class="qaWrap">
+            <input id="groceries" type="number" step="1" value="9600" />
+            <button type="button" class="qaBtn" data-cat="groceries" title="Agregar gasto" aria-label="Agregar gasto a Despensa">+</button>
+          </div>
         </div>
 
         <div class="splitLine">
@@ -752,17 +785,13 @@
         <h2>🎉 Diversión</h2>
         <div class="row">
           <div>
-            <div class="name">Otros (gastos hormiga)</div>
-            <div class="muted">Variable</div>
-          </div>
-          <input id="ants" type="number" step="1" value="4000" />
-        </div>
-        <div class="row">
-          <div>
             <div class="name">Salidas sociales</div>
             <div class="muted">Variable</div>
           </div>
-          <input id="social" type="number" step="1" value="11000" />
+          <div class="qaWrap">
+            <input id="social" type="number" step="1" value="11000" />
+            <button type="button" class="qaBtn" data-cat="social" title="Agregar gasto" aria-label="Agregar gasto a Salidas sociales">+</button>
+          </div>
         </div>
 
         <div class="splitLine">
@@ -780,13 +809,66 @@
 
     <div class="twoCols">
       <div class="card" style="padding:12px; background: rgba(0,0,0,.10)">
+        <h2>🏡 Gastos de casa</h2>
+        <div class="row">
+          <div>
+            <div class="name">Hogar</div>
+            <div class="muted">Artículos, reparaciones, mantenimiento</div>
+          </div>
+          <div class="qaWrap">
+            <input id="home" type="number" min="0" step="1" value="8000" />
+            <button type="button" class="qaBtn" data-cat="home" title="Agregar gasto" aria-label="Agregar gasto a Gastos de casa">+</button>
+          </div>
+        </div>
+
+        <div class="splitLine">
+          <span class="who">Paga Demian</span>
+          <span class="amt d" id="homeDemian">$0</span>
+        </div>
+        <div class="splitLine">
+          <span class="who">Paga Ana Pau</span>
+          <span class="amt a" id="homeAna">$0</span>
+        </div>
+      </div>
+
+      <div class="card" style="padding:12px; background: rgba(0,0,0,.10)">
+        <h2>🐜 Gastos hormiga</h2>
+        <div class="row">
+          <div>
+            <div class="name">Antojos, cafés, snacks</div>
+            <div class="muted">Variable</div>
+          </div>
+          <div class="qaWrap">
+            <input id="ants" type="number" min="0" step="1" value="1500" />
+            <button type="button" class="qaBtn" data-cat="ants" title="Agregar gasto" aria-label="Agregar gasto a Gastos hormiga">+</button>
+          </div>
+        </div>
+
+        <div class="splitLine">
+          <span class="who">Paga Demian</span>
+          <span class="amt d" id="antsDemian">$0</span>
+        </div>
+        <div class="splitLine">
+          <span class="who">Paga Ana Pau</span>
+          <span class="amt a" id="antsAna">$0</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="height:10px"></div>
+
+    <div class="twoCols">
+      <div class="card" style="padding:12px; background: rgba(0,0,0,.10)">
         <h2>🧴 Cuidado personal</h2>
         <div class="row">
           <div>
             <div class="name">Limpieza y cuidado</div>
             <div class="muted">Higiene, productos, etc.</div>
           </div>
-          <input id="personalCare" type="number" min="0" step="1" value="1000" />
+          <div class="qaWrap">
+            <input id="personalCare" type="number" min="0" step="1" value="1100" />
+            <button type="button" class="qaBtn" data-cat="personalCare" title="Agregar gasto" aria-label="Agregar gasto a Limpieza y cuidado">+</button>
+          </div>
         </div>
 
         <div class="splitLine">
@@ -810,6 +892,17 @@
           <div class="donutLegend" id="donutLegend"></div>
         </div>
       </div>
+    </div>
+
+    <div style="height:10px"></div>
+
+    <div class="card" style="padding:12px; background: rgba(0,0,0,.10)">
+      <h2>🧾 Movimientos del mes
+        <span class="tag" id="movHeadTag">—</span>
+      </h2>
+      <div class="small">Usa el botón <b>+</b> de cada categoría para sumar un gasto al momento. El historial se guarda solo en este navegador; los totales sí se sincronizan.</div>
+      <div class="movTotals" id="movTotals"></div>
+      <div class="movList" id="movList"></div>
     </div>
 
     <div style="height:10px"></div>
@@ -841,10 +934,17 @@
           </tr>
           <tr>
             <td>Despensa</td>
-            <td><input id="planGroceries" type="number" min="0" step="1" value="9000" /></td>
+            <td><input id="planGroceries" type="number" min="0" step="1" value="9600" /></td>
             <td id="bgtRealGroceries">$0</td>
             <td class="bgtDiff" id="bgtDiffGroceries">$0</td>
             <td id="bgtStatusGroceries"><span class="bgtBadge">—</span></td>
+          </tr>
+          <tr>
+            <td>Gastos de casa</td>
+            <td><input id="planHome" type="number" min="0" step="1" value="8000" /></td>
+            <td id="bgtRealHome">$0</td>
+            <td class="bgtDiff" id="bgtDiffHome">$0</td>
+            <td id="bgtStatusHome"><span class="bgtBadge">—</span></td>
           </tr>
           <tr>
             <td>Suscripciones</td>
@@ -855,14 +955,21 @@
           </tr>
           <tr>
             <td>Diversión</td>
-            <td><input id="planFun" type="number" min="0" step="1" value="15000" /></td>
+            <td><input id="planFun" type="number" min="0" step="1" value="11000" /></td>
             <td id="bgtRealFun">$0</td>
             <td class="bgtDiff" id="bgtDiffFun">$0</td>
             <td id="bgtStatusFun"><span class="bgtBadge">—</span></td>
           </tr>
           <tr>
+            <td>Gastos hormiga</td>
+            <td><input id="planAnts" type="number" min="0" step="1" value="1500" /></td>
+            <td id="bgtRealAnts">$0</td>
+            <td class="bgtDiff" id="bgtDiffAnts">$0</td>
+            <td id="bgtStatusAnts"><span class="bgtBadge">—</span></td>
+          </tr>
+          <tr>
             <td>Cuidado personal</td>
-            <td><input id="planPersonal" type="number" min="0" step="1" value="1000" /></td>
+            <td><input id="planPersonal" type="number" min="0" step="1" value="1100" /></td>
             <td id="bgtRealPersonal">$0</td>
             <td class="bgtDiff" id="bgtDiffPersonal">$0</td>
             <td id="bgtStatusPersonal"><span class="bgtBadge">—</span></td>
@@ -1220,13 +1327,14 @@
     incomeAna: 24000,
     rent: 25000,
     services: 1500,
-    groceries: 9000,
+    groceries: 9600,
     netflix: 350,
     disney: 339,
-    ants: 4000,
+    ants: 1500,
     social: 11000,
+    home: 8000,
     // Cuidado personal (Limpieza) en tu página
-    personalCare: 1000,
+    personalCare: 1100,
     investPct: 30,
     pctDemian: 70,
     pctAna: 30,
@@ -1239,10 +1347,28 @@
     // Presupuesto planeado por categoría (por defecto = gasto real por defecto)
     planRent: 25000,
     planServices: 1500,
-    planGroceries: 9000,
+    planGroceries: 9600,
     planSubs: 689,
-    planFun: 15000,
-    planPersonal: 1000
+    planFun: 11000,
+    planPersonal: 1100,
+    planHome: 8000,
+    planAnts: 1500
+  };
+
+  // Montos acordados en nov-2026; se aplican una vez al mes en curso al migrar
+  const NUEVOS_MONTOS = {
+    personalCare: 1100, planPersonal: 1100,
+    groceries: 9600, planGroceries: 9600,
+    ants: 1500, planAnts: 1500,
+    home: 8000, planHome: 8000
+  };
+
+  // Reales variables: arrancan en 0 en cada mes nuevo y se llenan con "+"
+  const VARIABLE_REAL_IDS = ["groceries","home","ants","social","personalCare"];
+
+  const CAT_LABELS = {
+    groceries: "Despensa", home: "Gastos de casa", ants: "Gastos hormiga",
+    social: "Salidas sociales", personalCare: "Limpieza y cuidado"
   };
 
   function totalCuidadoPersonal(){ return leerNumero("personalCare"); }
@@ -1272,10 +1398,10 @@
   const LEGACY_KEY  = "budgetDashboard.v1"; // formato anterior (un solo mes)
   const INPUT_IDS = [
     "incomeDemian","incomeAna","rent","services","groceries",
-    "netflix","disney","ants","social","personalCare",
+    "netflix","disney","ants","social","personalCare","home",
     "investPct","pctDemian","pctAna","weeklyTarget","emergencyGoal","emergencyCurrent",
     "emergencyDemian","emergencyAna","w1","w2","w3","w4",
-    "planRent","planServices","planGroceries","planSubs","planFun","planPersonal"
+    "planRent","planServices","planGroceries","planSubs","planFun","planPersonal","planHome","planAnts"
   ];
 
   const MESES_ES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
@@ -1322,13 +1448,40 @@
   // Campos que son porcentajes (se acotan a 0–100)
   const PCT_IDS = ["pctDemian","pctAna","investPct"];
 
+  // Adapta meses guardados antes de separar Gastos hormiga / agregar Gastos de casa.
+  // Idempotente: solo actúa si el mes no trae planAnts.
+  function migrarMes(raw, key){
+    if(!raw || typeof raw !== "object") return raw;
+    const tiene = k => raw[k] !== undefined && raw[k] !== null && raw[k] !== "";
+    if(tiene("planAnts")) return raw;
+    const out = Object.assign({}, raw);
+    const antsPrev = Math.max(0, Number(raw.ants) || 0);
+    if(tiene("planFun")) out.planFun = Math.max(0, (Number(raw.planFun) || 0) - antsPrev);
+    const k = mesKeyNormalizar(key);
+    if(k && k >= mesActualKey()){
+      Object.assign(out, NUEVOS_MONTOS);
+    } else {
+      out.planAnts = antsPrev;
+      if(!tiene("home")) out.home = 0;
+      if(!tiene("planHome")) out.planHome = 0;
+    }
+    return out;
+  }
+
+  function migrarMeses(mapa){
+    const out = {};
+    Object.keys(mapa || {}).forEach(k => { out[k] = migrarMes(mapa[k], k); });
+    return out;
+  }
+
   // Valida y normaliza un registro de mes remoto: números seguros (sin NaN),
   // porcentajes acotados y default por campo si falta o viene corrupto.
   // Devuelve { data, recuperado } donde recuperado=true si hubo que rescatar algo.
-  function validarNormalizarMes(raw){
+  function validarNormalizarMes(raw, key){
     const out = {};
     let recuperado = false;
     if(!raw || typeof raw !== "object"){ raw = {}; recuperado = true; }
+    raw = migrarMes(raw, key);
     INPUT_IDS.forEach(id => {
       const tiene = Object.prototype.hasOwnProperty.call(raw, id) &&
         raw[id] !== "" && raw[id] !== null && raw[id] !== undefined;
@@ -1366,14 +1519,16 @@
   function totalesDe(data){
     const g = id => Math.max(0, Number((data && data[id]) || 0));
     const suscripciones = g("netflix") + g("disney");
-    const diversion = g("ants") + g("social");
+    const diversion = g("social");
+    const hormiga = g("ants");
+    const casa = g("home");
     const despensa = g("groceries");
     const personal = g("personalCare");
     const ingresos = g("incomeDemian") + g("incomeAna");
     const fijos = g("rent") + g("services") + suscripciones;        // casi no cambian
-    const variables = despensa + diversion + personal;              // ajustables
+    const variables = despensa + casa + diversion + hormiga + personal; // ajustables
     const gastos = fijos + variables;
-    return { ingresos, gastos, restante: ingresos - gastos, fijos, variables, diversion, despensa };
+    return { ingresos, gastos, restante: ingresos - gastos, fijos, variables, diversion, despensa, hormiga, casa };
   }
 
   function mesAnteriorKey(key){
@@ -1423,7 +1578,7 @@
     const pctAhorro = d.savingRate * 100;
     let s;
     if(d.free < 0){
-      s = `Este mes gastaron <b>${dinero(-d.free)} más</b> de lo que ingresaron. Conviene recortar gastos variables (${varPct}% del gasto: diversión, despensa, salidas).`;
+      s = `Este mes gastaron <b>${dinero(-d.free)} más</b> de lo que ingresaron. Conviene recortar gastos variables (${varPct}% del gasto: despensa, casa, salidas, gastos hormiga).`;
     } else if(pctAhorro >= 30){
       s = `Excelente mes: ahorran el <b>${pctAhorro.toFixed(0)}%</b> de sus ingresos y les quedan <b>${dinero(d.free)}</b> libres para invertir.`;
     } else if(pctAhorro >= 20){
@@ -1596,7 +1751,8 @@
           {label:"Gasto total",   prev:d.cmp.prev.gastos,    cur:d.cmp.cur.gastos,    better:false},
           {label:"Queda libre",   prev:d.cmp.prev.restante,  cur:d.cmp.cur.restante,  better:true},
           {label:"Diversión",     prev:d.cmp.prev.diversion, cur:d.cmp.cur.diversion, better:false},
-          {label:"Despensa",      prev:d.cmp.prev.despensa,  cur:d.cmp.cur.despensa,  better:false}
+          {label:"Despensa",      prev:d.cmp.prev.despensa,  cur:d.cmp.cur.despensa,  better:false},
+          {label:"Gastos hormiga", prev:d.cmp.prev.hormiga,  cur:d.cmp.cur.hormiga,   better:false}
         ];
         cmpBody.innerHTML =
           `<div class="rpt-cmp-sub" style="margin-bottom:6px">Contra ${d.cmp.prevFull}</div>` +
@@ -1668,7 +1824,7 @@
         if(parsed && parsed.months && typeof parsed.months === "object"){
           store = {
             activeMonth: mesKeyNormalizar(parsed.activeMonth) || mesActualKey(),
-            months: normalizarClavesMeses(parsed.months),
+            months: migrarMeses(normalizarClavesMeses(parsed.months)),
             updatedAt: parsed.updatedAt || {}
           };
           return true;
@@ -1682,7 +1838,7 @@
       if(legacy){
         const data = JSON.parse(legacy);
         const key = mesActualKey();
-        store = { activeMonth: key, months: { [key]: data }, updatedAt: {} };
+        store = { activeMonth: key, months: { [key]: migrarMes(data, key) }, updatedAt: {} };
         guardarStore();
         return true;
       }
@@ -1723,10 +1879,11 @@
       mesActivo = key;
       escribirFormulario(store.months[key]);
     } else {
-      // Mes nuevo: copia razonable del mes actual (gastos recurrentes),
-      // pero reinicia el seguimiento semanal.
+      // Mes nuevo: copia fijos y planeado del mes actual; los reales variables
+      // y el seguimiento semanal arrancan en 0.
       const base = leerFormulario();
       base.w1 = 0; base.w2 = 0; base.w3 = 0; base.w4 = 0;
+      VARIABLE_REAL_IDS.forEach(id => { base[id] = 0; });
       mesActivo = key;
       escribirFormulario(base);
       store.months[key] = leerFormulario();
@@ -1747,7 +1904,8 @@
   // Borra TODOS los meses guardados y restablece el mes actual
   function borrarGuardado(){
     if(!confirm("¿Borrar TODOS los meses guardados y restablecer los valores por defecto?")) return;
-    try{ localStorage.removeItem(STORAGE_KEY); localStorage.removeItem(LEGACY_KEY); }catch(e){}
+    try{ localStorage.removeItem(STORAGE_KEY); localStorage.removeItem(LEGACY_KEY); localStorage.removeItem(MOVS_KEY); }catch(e){}
+    movs = {};
     mesActivo = mesActualKey();
     store = { activeMonth: mesActivo, months: {}, updatedAt: {} };
     escribirFormulario(valoresPorDefecto());
@@ -1874,7 +2032,7 @@
   function resolverConflictoRecargar(){
     const m = conflicto.month;
     if(!m){ ocultarConflicto(); return; }
-    if(conflicto.remote) store.months[m] = conflicto.remote;
+    if(conflicto.remote) store.months[m] = migrarMes(conflicto.remote, m);
     if(conflicto.serverUpdatedAt){ if(!store.updatedAt) store.updatedAt = {}; store.updatedAt[m] = conflicto.serverUpdatedAt; }
     guardarStore();
     ocultarConflicto();
@@ -1930,7 +2088,7 @@
       const limpios = {}; let recuperados = 0;
       Object.keys(months).forEach(k => {
         const nk = mesKeyNormalizar(k) || String(k);
-        const r = validarNormalizarMes(months[k]);
+        const r = validarNormalizarMes(months[k], nk);
         limpios[nk] = r.data;
         if(r.recuperado) recuperados++;
       });
@@ -2084,11 +2242,13 @@
 
     const fijosCompartidos = leerNumero("rent") + leerNumero("services") + leerNumero("groceries");
     const suscripciones = leerNumero("netflix") + leerNumero("disney");
-    const diversion = leerNumero("ants") + leerNumero("social");
+    const diversion = leerNumero("social");
+    const hormiga = leerNumero("ants");
+    const casa = leerNumero("home");
     const personal = totalCuidadoPersonal();
     const objetivoSemana = leerNumero("weeklyTarget");
 
-    const gastos = fijosCompartidos + suscripciones + diversion + personal;
+    const gastos = fijosCompartidos + suscripciones + diversion + hormiga + casa + personal;
     const restante = ingresos - gastos;
 
     $("kpiIncome").textContent = dinero(ingresos);
@@ -2146,6 +2306,12 @@
 
     $("funDemian").textContent   = dinero(diversion * pctD);
     $("funAna").textContent      = dinero(diversion * pctA);
+
+    txt("homeDemian", dinero(casa * pctD));
+    txt("homeAna",    dinero(casa * pctA));
+
+    txt("antsDemian", dinero(hormiga * pctD));
+    txt("antsAna",    dinero(hormiga * pctA));
 
     $("personalDemian").textContent = dinero(personal * pctD);
     $("personalAna").textContent    = dinero(personal * pctA);
@@ -2261,6 +2427,7 @@
       setComparacion("cmpFreeDelta",    "cmpFreeSub",    prev.restante,  totActual.restante,  true,  nPrev, nActual);
       setComparacion("cmpFunDelta",     "cmpFunSub",     prev.diversion, totActual.diversion, false, nPrev, nActual);
       setComparacion("cmpGrocDelta",    "cmpGrocSub",    prev.despensa,  totActual.despensa,  false, nPrev, nActual);
+      setComparacion("cmpAntsDelta",    "cmpAntsSub",    prev.hormiga,   totActual.hormiga,   false, nPrev, nActual);
     } else {
       mostrarComparativa(false);
       // El mes actual cuenta aunque aún no se haya persistido en el store
@@ -2297,8 +2464,10 @@
     // Gráfica de dona (distribución de gastos)
     renderDonut([
       {label:"Gastos fijos",     color:"#7c5cff", value: fijosCompartidos},
+      {label:"Gastos de casa",   color:"#ff8a5c", value: casa},
       {label:"Suscripciones",    color:"#31d0aa", value: suscripciones},
       {label:"Diversión",        color:"#ffcc66", value: diversion},
+      {label:"Gastos hormiga",   color:"#e07cd8", value: hormiga},
       {label:"Cuidado personal", color:"#5cc2ff", value: personal}
     ]);
 
@@ -2307,8 +2476,10 @@
       { key:"Rent",      label:"Renta",            plan: leerNumero("planRent"),      real: leerNumero("rent") },
       { key:"Services",  label:"Servicios",        plan: leerNumero("planServices"),  real: leerNumero("services") },
       { key:"Groceries", label:"Despensa",         plan: leerNumero("planGroceries"), real: leerNumero("groceries") },
+      { key:"Home",      label:"Gastos de casa",   plan: leerNumero("planHome"),      real: casa },
       { key:"Subs",      label:"Suscripciones",    plan: leerNumero("planSubs"),      real: suscripciones },
       { key:"Fun",       label:"Diversión",        plan: leerNumero("planFun"),       real: diversion },
+      { key:"Ants",      label:"Gastos hormiga",   plan: leerNumero("planAnts"),      real: hormiga },
       { key:"Personal",  label:"Cuidado personal", plan: leerNumero("planPersonal"),  real: personal }
     ];
     let bgtPlanTotal = 0, bgtRealTotal = 0;
@@ -2363,7 +2534,9 @@
         {label:"Renta + servicios", value: leerNumero("rent") + leerNumero("services"), color:"#2f6fb0"},
         {label:"Suscripciones",     value: suscripciones, color:"#3f8fd8"},
         {label:"Despensa",          value: leerNumero("groceries"), color:"#a9761f"},
+        {label:"Gastos de casa",    value: casa, color:"#c8643a"},
         {label:"Diversión",         value: diversion, color:"#c98b2e"},
+        {label:"Gastos hormiga",    value: hormiga, color:"#b04fa8"},
         {label:"Cuidado personal",  value: personal, color:"#8a5cc0"}
       ],
       fund: { meta, actual, pct: pctFondo, aporte: aporteTotal, eta },
@@ -2380,6 +2553,8 @@
     repData.insights = generarInsights(repData);
     renderInsights(repData.insights);
     renderReporte(repData);
+
+    renderMovimientos();
 
     // Guardar automáticamente en el navegador
     guardar();
@@ -2409,6 +2584,141 @@
     cloudScheduleSave(mesActivo);
   }
 
+  // ===== Captura rápida: "+" suma al campo y deja historial local por mes =====
+  const MOVS_KEY = "budgetDashboard.movs";
+  let movs = {};
+
+  function cargarMovs(){
+    try{
+      const raw = JSON.parse(localStorage.getItem(MOVS_KEY) || "{}");
+      movs = (raw && typeof raw === "object") ? raw : {};
+    }catch(e){ movs = {}; }
+  }
+  function guardarMovs(){
+    try{ localStorage.setItem(MOVS_KEY, JSON.stringify(movs)); }catch(e){}
+  }
+  function movsDelMes(){ return Array.isArray(movs[mesActivo]) ? movs[mesActivo] : []; }
+
+  function agregarMovimiento(cat, monto, nota){
+    if(!CAT_LABELS[cat] || !(monto > 0)) return;
+    const el = $(cat);
+    el.value = Math.round((leerNumero(cat) + monto) * 100) / 100;
+    if(!Array.isArray(movs[mesActivo])) movs[mesActivo] = [];
+    movs[mesActivo].push({ id: Date.now() + "-" + Math.random().toString(36).slice(2, 7), ts: new Date().toISOString(), cat, monto, nota: String(nota || "").slice(0, 80) });
+    guardarMovs();
+    calcular();
+    cloudScheduleSave(mesActivo);
+  }
+
+  function deshacerMovimiento(id){
+    const lista = movsDelMes();
+    const i = lista.findIndex(m => m.id === id);
+    if(i < 0) return;
+    const m = lista[i];
+    const el = $(m.cat);
+    if(el) el.value = Math.max(0, Math.round((leerNumero(m.cat) - m.monto) * 100) / 100);
+    lista.splice(i, 1);
+    guardarMovs();
+    calcular();
+    cloudScheduleSave(mesActivo);
+  }
+
+  function cerrarFormRapido(){
+    document.querySelectorAll(".qaForm").forEach(f => f.remove());
+  }
+
+  function abrirFormRapido(btn){
+    const cat = btn.dataset.cat;
+    const fila = btn.closest(".row");
+    const yaAbierto = fila.nextElementSibling && fila.nextElementSibling.classList.contains("qaForm");
+    cerrarFormRapido();
+    if(yaAbierto) return;
+
+    const form = document.createElement("form");
+    form.className = "qaForm";
+    const monto = document.createElement("input");
+    monto.type = "text"; monto.inputMode = "decimal"; monto.className = "qaMonto";
+    monto.placeholder = "Monto"; monto.setAttribute("aria-label", "Monto a agregar a " + CAT_LABELS[cat]);
+    const nota = document.createElement("input");
+    nota.type = "text"; nota.className = "qaNota"; nota.maxLength = 80;
+    nota.placeholder = "Nota (opcional)"; nota.setAttribute("aria-label", "Nota");
+    const ok = document.createElement("button");
+    ok.type = "submit"; ok.textContent = "Agregar";
+    const cancel = document.createElement("button");
+    cancel.type = "button"; cancel.textContent = "Cancelar";
+    cancel.addEventListener("click", cerrarFormRapido);
+    form.append(monto, nota, ok, cancel);
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const n = Number(String(monto.value).replace(/[$,\s]/g, ""));
+      if(!isFinite(n) || n <= 0){ monto.focus(); monto.select(); return; }
+      agregarMovimiento(cat, n, nota.value.trim());
+      monto.value = ""; nota.value = "";
+      monto.focus(); // deja el formulario abierto para capturar varios seguidos
+    });
+    form.addEventListener("keydown", (e) => { if(e.key === "Escape") cerrarFormRapido(); });
+
+    fila.after(form);
+    monto.focus();
+  }
+
+  function renderMovimientos(){
+    const lista = movsDelMes();
+    const listEl = $("movList"), totEl = $("movTotals");
+    if(!listEl || !totEl) return;
+
+    const total = lista.reduce((s, m) => s + (Number(m.monto) || 0), 0);
+    txt("movHeadTag", lista.length ? `${lista.length} mov. · ${dinero(total)}` : "Sin movimientos");
+
+    totEl.textContent = "";
+    const porCat = {};
+    lista.forEach(m => { porCat[m.cat] = (porCat[m.cat] || 0) + (Number(m.monto) || 0); });
+    Object.keys(porCat).forEach(c => {
+      const t = document.createElement("span");
+      t.className = "tag";
+      t.textContent = `${CAT_LABELS[c] || c}: ${dinero(porCat[c])}`;
+      totEl.appendChild(t);
+    });
+
+    listEl.textContent = "";
+    if(!lista.length){
+      const v = document.createElement("div");
+      v.className = "small";
+      v.textContent = "Aún no hay movimientos este mes.";
+      listEl.appendChild(v);
+      return;
+    }
+    lista.slice(-15).reverse().forEach(m => {
+      const row = document.createElement("div");
+      row.className = "movRow";
+      const info = document.createElement("div");
+      info.className = "movInfo";
+      const cat = document.createElement("span");
+      cat.className = "movCat";
+      cat.textContent = CAT_LABELS[m.cat] || m.cat;
+      const meta = document.createElement("span");
+      meta.className = "movMeta";
+      const f = new Date(m.ts);
+      const fecha = isNaN(f.getTime()) ? "" : f.toLocaleDateString("es-MX", { day:"2-digit", month:"short" });
+      meta.textContent = [fecha, m.nota].filter(Boolean).join(" · ");
+      info.append(cat, meta);
+
+      const right = document.createElement("div");
+      right.className = "movRight";
+      const monto = document.createElement("span");
+      monto.className = "movMonto";
+      monto.textContent = dinero(m.monto);
+      const undo = document.createElement("button");
+      undo.type = "button"; undo.className = "movUndo"; undo.textContent = "Deshacer";
+      undo.addEventListener("click", () => deshacerMovimiento(m.id));
+      right.append(monto, undo);
+
+      row.append(info, right);
+      listEl.appendChild(row);
+    });
+  }
+
   // Prepara la vista de reporte e imprime (o guarda como PDF)
   function exportarResumen(){
     calcular(); // asegura que el reporte tenga los valores actuales del mes
@@ -2431,6 +2741,8 @@
   $("btnExample").addEventListener("click", ejemploSemanal);
   $("btnZeroWeekly").addEventListener("click", limpiarSemanas);
   $("btnClearSaved").addEventListener("click", borrarGuardado);
+  document.querySelectorAll(".qaBtn").forEach(b => b.addEventListener("click", () => abrirFormRapido(b)));
+  cargarMovs();
 
   // Navegación por mes
   $("monthPicker").addEventListener("change", () => irAMes($("monthPicker").value));
